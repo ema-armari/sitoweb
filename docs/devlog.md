@@ -50,4 +50,4 @@ modified the rendition of the text to standard for the greeting and the bio, and
 built the footer section inside of main and made it stick to the bottom of the page (excluded from flex:column).
 fixed the links for my social media. built the social media link icons in Figma and exported them in svg, then
 added them to the images folder of the project. added a blank curriculum.pdf in the root of the project
-folder to be modified later. fixed footer.
+folder to be modified later. fixed footer. added animations in the css using keyframes and transitions for tab change.

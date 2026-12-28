@@ -18,6 +18,17 @@ body {
   line-height: 1.5;
 }
 
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* 3. Top Navigation Bar */
 .site-header {
   max-width: 440px;
@@ -43,6 +54,7 @@ body {
   background-color: #E1AE78;
   padding: 8px 10px;
   border-radius: 999px;
+  transition: background-color 160ms ease, transform 140ms ease, filter 160ms ease;
 }
 
 .nav-avatar {
@@ -54,6 +66,19 @@ body {
   border-radius: 50%;
   background-color: #E1AE78;
   margin: -20px 2px;
+  transition: background-color 160ms ease, transform 140ms ease, filter 160ms ease;
+}
+
+.nav-pill:hover,
+.nav-avatar:hover,
+.nav-pill:focus-visible,
+.nav-avatar:focus-visible {
+  filter: brightness(0.96);
+}
+
+.nav-pill:active,
+.nav-avatar:active {
+  transform: scale(0.96);
 }
 
 .nav-avatar img {
@@ -77,6 +102,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 20px;
+  animation: pageEnter 220ms ease-out;
 }
 
 /* Sage Green Intro Card */
@@ -160,4 +186,15 @@ body {
   margin: 0 auto;
   padding: 8px 16px 28px;
   text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-main {
+    animation: none;
+  }
+
+  .nav-pill,
+  .nav-avatar {
+    transition: none;
+  }
 }
