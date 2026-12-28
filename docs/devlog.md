@@ -42,4 +42,9 @@ bar in the other two side pages as well copying over and adjusting the code from
 (projects and photos). styled the top navbar to look like the wireframe: yellow pill background, 
 terracotta button-pills background, grey avatar background, right padding, right flex centering, 
 right manipulation of the active states (change of color) for each section of the site, right font
-size (no other overlapping setting for that). finished the top nav bar completely.
+size (no other overlapping setting for that). finished the top nav bar completely. wrote the html in index.html 
+for the contents of body/main with the various sections style accordingly to their text type and
+correctly divided into new css classes for each element (using the pill for the clickable curriculum).
+adjusted the corner radia for each card and the sage green color to match the wireframe exactly. 
+modified the rendition of the text to standard for the greeting and the bio, and big enough for the name.
+built the footer section inside of main and made it stick to the bottom of the page (excluded from flex:column).

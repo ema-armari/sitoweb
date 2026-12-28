@@ -17,8 +17,8 @@ body {
 
 /* 3. Top Navigation Bar */
 .site-header {
-  max-width: 440px; /* matches your mobile-first container width */
-  margin: 0 auto;  /* centers the bar on wider screens */
+  max-width: 440px;
+  margin: 0 auto;
   padding: 26px 16px 16px;
 }
 
@@ -48,9 +48,9 @@ body {
   justify-content: center;
   width: 68px;
   height: 68px;
-  border-radius: 50%; /* 50% on a square makes a circle */
-  background-color: #E1AE78; /* inactive terracotta */
-  margin: -20px 2px; /* extends above and below the yellow pill */
+  border-radius: 50%;
+  background-color: #E1AE78;
+  margin: -20px 2px;
 }
 
 .nav-avatar img {
@@ -61,5 +61,105 @@ body {
 
 .nav-pill.active,
 .nav-avatar.active {
-  background-color: #CECECE; /* active page grey */
+  background-color: #CECECE;
+}
+
+/* 4. Index Home Page Cards */
+.page-main {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 12px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Sage Green Intro Card */
+.intro-card {
+  background-color: #A2C499;
+  border-radius: 55px;
+  padding: 26px 22px;
+  text-align: center;
+}
+
+.intro-greeting {
+  margin-bottom: 6px;
+}
+
+.intro-name {
+  font-size: 1.70rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-bottom: 12px;
+}
+
+.intro-bio {
+  line-height: 1.45;
+}
+
+/* Yellow Social Links Strip */
+.links-card {
+  background-color: #F6DD85;
+  border-radius: 999px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.link-tile {
+  flex: 1;
+  max-width: 66px;
+  aspect-ratio: 1 / 1;
+  background-color: #E1AE78;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.link-tile img {
+  display: block;
+  width: 34px;
+  height: 34px;
+}
+
+/* Yellow Experience Card */
+.experience-card {
+  background-color: #F6DD85;
+  border-radius: 55px;
+  padding: 22px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.experience-label {
+  font-size: 0.95rem;
+}
+
+.experience-role {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.curriculum-pill {
+  text-decoration: none;
+  color: #141414;
+  background-color: #E1AE78;
+  padding: 8px 22px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+}
+
+/* 5. Footer */
+.site-footer {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 8px 16px 28px;
+  text-align: center;
+  font-size: 0.9rem;
 }
