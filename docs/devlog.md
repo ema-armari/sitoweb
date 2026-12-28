@@ -48,3 +48,6 @@ correctly divided into new css classes for each element (using the pill for the 
 adjusted the corner radius for each card and the sage green color to match the wireframe exactly. 
 modified the rendition of the text to standard for the greeting and the bio, and big enough for the name.
 built the footer section inside of main and made it stick to the bottom of the page (excluded from flex:column).
+fixed the links for my social media. built the social media link icons in Figma and exported them in svg, then
+added them to the images folder of the project. added a blank curriculum.pdf in the root of the project
+folder to be modified later.
