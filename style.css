@@ -77,7 +77,7 @@ body {
 /* Sage Green Intro Card */
 .intro-card {
   background-color: #A2C499;
-  border-radius: 55px;
+  border-radius: 60px;
   padding: 26px 22px;
   text-align: center;
 }
@@ -101,7 +101,7 @@ body {
 .links-card {
   background-color: #F6DD85;
   border-radius: 999px;
-  padding: 12px 16px;
+  padding: 14px 21px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -113,7 +113,7 @@ body {
   max-width: 66px;
   aspect-ratio: 1 / 1;
   background-color: #E1AE78;
-  border-radius: 20px;
+  border-radius: 25px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -128,8 +128,8 @@ body {
 /* Yellow Experience Card */
 .experience-card {
   background-color: #F6DD85;
-  border-radius: 55px;
-  padding: 22px 20px;
+  border-radius: 60px;
+  padding: 26px 22px;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -137,12 +137,7 @@ body {
   gap: 10px;
 }
 
-.experience-label {
-  font-size: 0.95rem;
-}
-
 .experience-role {
-  font-size: 0.95rem;
   font-weight: 700;
 }
 
@@ -150,9 +145,8 @@ body {
   text-decoration: none;
   color: #141414;
   background-color: #E1AE78;
-  padding: 8px 22px;
+  padding: 8px 10px;
   border-radius: 999px;
-  font-size: 0.95rem;
 }
 
 /* 5. Footer */
@@ -161,5 +155,4 @@ body {
   margin: 0 auto;
   padding: 8px 16px 28px;
   text-align: center;
-  font-size: 0.9rem;
 }

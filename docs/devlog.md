@@ -45,6 +45,6 @@ right manipulation of the active states (change of color) for each section of th
 size (no other overlapping setting for that). finished the top nav bar completely. wrote the html in index.html 
 for the contents of body/main with the various sections style accordingly to their text type and
 correctly divided into new css classes for each element (using the pill for the clickable curriculum).
-adjusted the corner radia for each card and the sage green color to match the wireframe exactly. 
+adjusted the corner radius for each card and the sage green color to match the wireframe exactly. 
 modified the rendition of the text to standard for the greeting and the bio, and big enough for the name.
 built the footer section inside of main and made it stick to the bottom of the page (excluded from flex:column).
