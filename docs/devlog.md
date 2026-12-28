@@ -60,4 +60,5 @@ to automatically parse the added images just by file name without having to name
 photos.html page. built the css for the lightroom-style grid where each photo maintains its proper aspect ratio.
 added lightbox native css and JavaScript capability to enlarge a single image to view it fully. removed the
 corner radii around the images then enlarged to display them fully. changed the page-main maximum widht setting
-in style.css to better fit desktop interfaces.
+in style.css to better fit desktop interfaces. rebuilt the html structure of project-template.html and styled it.
+duplicated project-template.html and rebuilt Building my personal website.html in its image. finished writing this log.
