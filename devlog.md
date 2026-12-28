@@ -28,4 +28,5 @@ environment to the one the project was first created in.
 notes and from online resources + 1st day of writing code.
 * **Progress:** designed mobile-first website wireframe first on iPad with Freeform then
 learning and using Figma. studied HTML and CSS from Obsidian notes and 1h long courses on 
-HTML and CSS from youtube.
+HTML and CSS from youtube. bought website domain "wavema.wiki" from hostinger for 1.99 eur a year
+for the first year and 29.99 eur a year from there on.
