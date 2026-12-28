@@ -8,6 +8,8 @@
 /* 2. Base Page Styles */
 body {
   font-family: 'Lora', serif;
+  font-weight: 600;
+  font-size: medium;
   background-color: #FFFBE8; /* replace with your exact Figma cream hex */
   color: #1A1A1A;
   line-height: 1.5;

@@ -32,4 +32,11 @@ HTML and CSS from youtube. bought website domain "wavema.wiki" from hostinger fo
 for the first year and 29.99 eur a year from there on. designed the description for the website on-search
 and the image preview showed when sharing the link (using Figma). setting the designed logo 
 also as the favicon. modified logo and favicon to have a transparent background. started working
-on the style.css file and set constants like the background color of the page and the font.
+on the style.css file and set constants like the background color of the page and the font. 
+created the other two pages projects.html and photos.html. build the header and nav bar at the top
+of the index.html home page. created a separate avatar image from Figma for the homepage's nav icon.
+wrote the code for the header and nav bar at the top of the page, with links and a image wrapped
+inside of the central link. started giving out css class names to the various components of the UI
+to style them later. adjusted the font website-wide for weight and size. setted up the header and nav
+bar in the other two side pages as well copying over and adjusting the code from index.html
+(projects and photos).
