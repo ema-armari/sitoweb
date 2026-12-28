@@ -55,4 +55,8 @@ writing the html in projects.html for the main body to desplay a list of my proj
 file structure of the project to also accomodate the preview images for each project and a projects-template.html.
 titling the first project and making its own html page: the documentation of how i built the website itself, 
 for the writing of which i will use this dev log as a starting point. refined animation speed and radii for
-the projects page.
+the projects page. built the html for the photos page. had the idea of using JavaScript in the script.js 
+to automatically parse the added images just by file name without having to name every single one of them in the
+photos.html page. built the css for the lightroom-style grid where each photo maintains its proper aspect ratio.
+added lightbox native css and JavaScript capability to enlarge a single image to view it fully. removed the
+corner radii around the images then enlarged to display them fully.
