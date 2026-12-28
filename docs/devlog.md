@@ -31,4 +31,5 @@ learning and using Figma. studied HTML and CSS from Obsidian notes and 1h long c
 HTML and CSS from youtube. bought website domain "wavema.wiki" from hostinger for 1.99 eur a year
 for the first year and 29.99 eur a year from there on. designed the description for the website on-search
 and the image preview showed when sharing the link (using Figma). setting the designed logo 
-also as the favicon.
+also as the favicon. modified logo and favicon to have a transparent background. started working
+on the style.css file and set constants like the background color of the page and the font.
