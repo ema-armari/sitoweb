@@ -312,7 +312,48 @@ body {
   border-radius: 0px;
 }
 
-/* 8. Footer */
+/* 8. Project Write-Up Page */
+.project-article {
+  border-radius: 0px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.project-heading {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.project-lead {
+  line-height: 1.5;
+}
+
+.project-article hr {
+  border: none;
+  height: 2.5px;
+  background-color: rgba(23, 23, 23, 0.16);
+  margin: 4px 0;
+}
+
+.project-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  line-height: 1.55;
+}
+
+.project-body img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 28px;
+  margin: 4px 0;
+}
+
+/* 9. Footer */
 .site-footer {
   max-width: 440px;
   margin: 0 auto;
