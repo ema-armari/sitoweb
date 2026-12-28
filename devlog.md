@@ -19,13 +19,13 @@ documenting everything.
 * **Goal:** linux switch for the project as i transition my full pc away from windows
 * **Progress:** installed new OS on new drive. cloned and git-synced the repositories on
 the new OS inside of Documenti/PROGETTI.
-* **Challenges:** learning how to continue a git-version-controller project in a different 
+* **Challenges:** learning how to continue a git-version-controlled project in a different 
 environment to the one the project was first created in.
 
 ## 2026, December 28
 
 * **Goal:** building the website wireframe + learning HTML and CSS from my previous course 
-notes and from online courses + 1st day of writing code.
+notes and from online resources + 1st day of writing code.
 * **Progress:** designed mobile-first website wireframe first on iPad with Freeform then
 learning and using Figma. studied HTML and CSS from Obsidian notes and 1h long courses on 
 HTML and CSS from youtube.
