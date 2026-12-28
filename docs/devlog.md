@@ -51,3 +51,8 @@ built the footer section inside of main and made it stick to the bottom of the p
 fixed the links for my social media. built the social media link icons in Figma and exported them in svg, then
 added them to the images folder of the project. added a blank curriculum.pdf in the root of the project
 folder to be modified later. fixed footer. added animations in the css using keyframes and transitions for tab change.
+writing the html in projects.html for the main body to desplay a list of my projects. tweaking the links and
+file structure of the project to also accomodate the preview images for each project and a projects-template.html.
+titling the first project and making its own html page: the documentation of how i built the website itself, 
+for the writing of which i will use this dev log as a starting point. refined animation speed and radii for
+the projects page.

@@ -78,7 +78,7 @@ body {
 
 .nav-pill:active,
 .nav-avatar:active {
-  transform: scale(0.96);
+  transform: scale(0.9);
 }
 
 .nav-avatar img {
@@ -92,7 +92,7 @@ body {
   background-color: #CECECE;
 }
 
-/* 4. Index Home Page Cards */
+/* 4. Main Layout & Index Home Page Cards */
 .page-main {
   flex: 1;
   width: 100%;
@@ -180,7 +180,78 @@ body {
   border-radius: 999px;
 }
 
-/* 5. Footer */
+/* 5. Projects Page Cards */
+.project-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  color: inherit;
+  background-color: #F6DD85;
+  border-radius: 60px;
+  padding: 18px;
+  transition: transform 140ms ease, filter 160ms ease;
+}
+
+.project-card:hover,
+.project-card:focus-visible {
+  filter: brightness(0.97);
+}
+
+.project-card:active {
+  transform: scale(0.9);
+}
+
+.project-thumb {
+  flex: 0 0 105px;
+  aspect-ratio: 1 / 1;
+  background-color: #CECECE;
+  border-radius: 35px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.project-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.project-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.project-desc {
+  line-height: 1.45;
+}
+
+.project-card + .project-card {
+  position: relative;
+}
+
+.project-card + .project-card::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 24px;
+  right: 24px;
+  height: 1px;
+  background-color: rgba(26, 26, 26, 0.14);
+}
+
+/* 6. Footer */
 .site-footer {
   max-width: 440px;
   margin: 0 auto;
@@ -194,7 +265,8 @@ body {
   }
 
   .nav-pill,
-  .nav-avatar {
+  .nav-avatar,
+  .project-card {
     transition: none;
   }
 }
