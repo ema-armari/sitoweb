@@ -10,7 +10,56 @@ body {
   font-family: 'Lora', serif;
   font-weight: 600;
   font-size: medium;
-  background-color: #FFFBE8; /* replace with your exact Figma cream hex */
+  background-color: #FFFBE8;
   color: #1A1A1A;
   line-height: 1.5;
+}
+
+/* 3. Top Navigation Bar */
+.site-header {
+  max-width: 440px; /* matches your mobile-first container width */
+  margin: 0 auto;  /* centers the bar on wider screens */
+  padding: 26px 16px 16px;
+}
+
+.top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: #F6DD85;
+  padding: 8px 10px;
+  border-radius: 999px;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+.nav-pill {
+  text-decoration: none;
+  color: #141414;
+  background-color: #E1AE78;
+  padding: 8px 10px;
+  border-radius: 999px;
+}
+
+.nav-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%; /* 50% on a square makes a circle */
+  background-color: #E1AE78; /* inactive terracotta */
+  margin: -20px 2px; /* extends above and below the yellow pill */
+}
+
+.nav-avatar img {
+  display: block;
+  width: 38px;
+  height: 38px;
+}
+
+.nav-pill.active,
+.nav-avatar.active {
+  background-color: #CECECE; /* active page grey */
 }

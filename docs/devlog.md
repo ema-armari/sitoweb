@@ -39,4 +39,7 @@ wrote the code for the header and nav bar at the top of the page, with links and
 inside of the central link. started giving out css class names to the various components of the UI
 to style them later. adjusted the font website-wide for weight and size. setted up the header and nav
 bar in the other two side pages as well copying over and adjusting the code from index.html
-(projects and photos).
+(projects and photos). styled the top navbar to look like the wireframe: yellow pill background, 
+terracotta button-pills background, grey avatar background, right padding, right flex centering, 
+right manipulation of the active states (change of color) for each section of the site, right font
+size (no other overlapping setting for that). finished the top nav bar completely.
