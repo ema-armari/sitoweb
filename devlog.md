@@ -13,3 +13,19 @@ setup and ideation of the documentation process of this project. search for insp
 ideas for the website's starting wireframe and design. discussion of mobile vs desktop design.
 * **Challenges:** learning git and how to setup a web dev project. finding the right way of
 documenting everything.
+
+## 2026, December 21
+
+* **Goal:** linux switch for the project as i transition my full pc away from windows
+* **Progress:** installed new OS on new drive. cloned and git-synced the repositories on
+the new OS inside of Documenti/PROGETTI.
+* **Challenges:** learning how to continue a git-version-controller project in a different 
+environment to the one the project was first created in.
+
+## 2026, December 28
+
+* **Goal:** building the website wireframe + learning HTML and CSS from my previous course 
+notes and from online courses + 1st day of writing code.
+* **Progress:** designed mobile-first website wireframe first on iPad with Freeform then
+learning and using Figma. studied HTML and CSS from Obsidian notes and 1h long courses on 
+HTML and CSS from youtube.
