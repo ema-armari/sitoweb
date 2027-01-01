@@ -1,221 +1,482 @@
-const photos = [
-  "1-_1240816.jpg",
-"2-_1240808.jpg",
-"3-_1240807.jpg",
-"4-_1240797.jpg",
-"5-_1240794.jpg",
-"6-_1240788.jpg",
-"7-_1240787.jpg",
-"8-_1240785.jpg",
-"9-_1240776.jpg",
-"10-_1240765.jpg",
-"11-_1240763.jpg",
-"12-_1240762.jpg",
-"13-_1240760.jpg",
-"14-_1240749.jpg",
-"15-_1240746.jpg",
-"16-_1240739.jpg",
-"17-_1240736.jpg",
-"18-_1240731.jpg",
-"19-_1240725.jpg",
-"20-_1240718.jpg",
-"21-_1240697.jpg",
-"22-_1240682.jpg",
-"23-_1240671.jpg",
-"24-_1240665.jpg",
-"25-_1240658.jpg",
-"26-_1240657.jpg",
-"27-_1240650.jpg",
-"28-_1240649.jpg",
-"29-_1240623.jpg",
-"30-_1240619.jpg",
-"31-_1240492.jpg",
-"32-_1240472.jpg",
-"33-_1240448.jpg",
-"34-output.jpg",
-"35-_1240371.jpg",
-"36-_1240364.jpg",
-"37-_1240337.jpg",
-"38-_1240317.jpg",
-"39-_1240313.jpg",
-"40-_1240312.jpg",
-"41-_1240242.jpg",
-"42-_1240237.jpg",
-"43-_1240236.jpg",
-"44-_1240231.jpg",
-"45-_1240202.jpg",
-"46-_1240181.jpg",
-"47-_1240136.jpg",
-"48-_1240119.jpg",
-"49-_1240111.jpg",
-"50-_1240090.jpg",
-"51-_1240049.jpg",
-"52-_1230965.jpg",
-"53-_1230950.jpg",
-"54-_1230903.jpg",
-"55-_1230896.jpg",
-"56-_1230895.jpg",
-"57-_1230832.jpg",
-"58-_1230806.jpg",
-"59-_1230731.jpg",
-"60-_1230718.jpg",
-"61-_1230700.jpg",
-"62-_1230662.jpg",
-"63-_1230652.jpg",
-"64-_1230595.jpg",
-"65-_1230524.jpg",
-"66-_1230507.jpg",
-"67-_1230492.jpg",
-"68-_1230485.jpg",
-"69-_1230482.jpg",
-"70-_1230453.jpg",
-"71-_1230444.jpg",
-"72-_1230441.jpg",
-"73-_1230415.jpg",
-"74-_1230361.jpg",
-"75-_1230343.jpg",
-"76-_1230321.jpg",
-"77-_1230294.jpg",
-"78-_1230273.jpg",
-"79-_1230257.jpg",
-"80-_1230253.jpg",
-"81-_1230236.jpg",
-"82-_1230234.jpg",
-"83-_1230233.jpg",
-"84-_1230232.jpg",
-"85-_1230231.jpg",
-"86-_1230229.jpg",
-"87-_1230223.jpg",
-"88-_1230221.jpg",
-"89-_1230217.jpg",
-"90-_1230210.jpg",
-"91-_1230203.jpg",
-"92-_1230192.jpg",
-"93-_1230187.jpg",
-"94-_1230182.jpg",
-"95-_1230134.jpg",
-"96-_1230116.jpg",
-"97-_1230029.jpg",
-"98-_1230024.jpg",
-"99-_1230010.jpg",
-"100-_1220954.jpg",
-"101-_1220953.jpg",
-"102-_1220943.jpg",
-"103-_1220940.jpg",
-"104-_1220937.jpg",
-"105-_1220931.jpg",
-"106-_1220929.jpg",
-"107-_1220927.jpg",
-"108-_1220925.jpg",
-"109-_1220923.jpg",
-"110-_1220922.jpg",
-"111-_1220920.jpg",
-"112-_1220910.jpg",
-"113-_1220904.jpg",
-"114-_1220899.jpg",
-"115-_1220894.jpg",
-"116-_1220859.jpg",
-"117-_1220854.jpg",
-"118-_1220848.jpg",
-"119-_1220807.jpg",
-"120-_1220789.jpg",
-"121-_1220691.jpg",
-"122-_1220653.jpg",
-"123-_1220630.jpg",
-"124-_1220620.jpg",
-"125-_1220610.jpg",
-"126-_1220432.jpg",
-"127-_1220184.jpg",
-"128-_1220169.jpg",
-"129-_1220001.jpg",
-"130-_1210912.jpg",
-"131-_1210906.jpg",
-"132-_1210905.jpg",
-"133-_1210902.jpg",
-"134-_1210898.jpg",
-"135-_1210890.jpg",
-"136-_1210829.jpg",
-"137-_1210824.jpg",
-"138-_1210819.jpg",
-"139-_1210803.jpg",
-"140-_1210786.jpg",
-"141-_1210736.jpg",
-"142-_1210703.jpg",
-"143-_1210698.jpg",
-"144-_1210674.jpg",
-"145-_1210459.jpg",
-"146-_1210441.jpg",
-"147-_1210428.jpg",
-"148-_1210427.jpg",
-"149-_1210419.jpg",
-"150-_1210408.jpg",
-"151-_1210400.jpg",
-"152-_1210377.jpg",
-"153-_1210356.jpg",
-"154-_1210335.jpg",
-"155-_1210282.jpg",
-"156-_1210263.jpg",
-"157-_1210253.jpg",
-"158-_1210200.jpg",
-"159-_1210194.jpg",
-"160-_1210187.jpg",
-"161-_1210186.jpg",
-"162-_1210042-2.jpg",
-"163-_1210027-2.jpg",
-"164-_1210019-2.jpg",
-"165-_1210003-2.jpg",
-"166-_1200962-2.jpg",
-"167-_1200947-2.jpg",
-"168-_1200916.jpg",
-"169-_1200858.jpg",
-"170-_1200827.jpg",
-"171-_1200791.jpg",
-"172-_1200770.jpg",
-"173-_1200769.jpg",
-"174-_1200762.jpg",
-"175-_1200718.jpg",
-"176-_1180884.jpg",
-"177-_1170854.jpg",
-"178-_1170696.jpg",
-"179-_1150825.jpg",
-"180-_1150808.jpg",
-];
+(() => {
+  'use strict';
 
-const gallery = document.getElementById("photo-gallery");
-const lightbox = document.getElementById("lightbox");
-const lightboxImg = document.getElementById("lightbox-img");
+  /* =========================================
+     Guest Counter
+     ========================================= */
 
-if (gallery) {
-  const cols = [0, 1, 2].map(() => {
-    const col = document.createElement("div");
-    col.className = "photo-col";
-    gallery.appendChild(col);
-    return col;
-  });
+  const initGuestCounter = () => {
+    const counterEl = document.getElementById('guest-counter');
+    if (!counterEl) return;
 
-  photos.forEach((filename, index) => {
-    const img = document.createElement("img");
-    img.src = `photos/${filename}`;
-    img.alt = "Portfolio photo";
-    img.loading = "lazy";
+    const STORAGE_KEY = 'wavema_guest_count';
+    const SESSION_KEY = 'wavema_guest_counted';
 
-    img.addEventListener("click", () => {
-      if (!lightbox || !lightboxImg) return;
-      lightboxImg.src = img.src;
-      lightboxImg.alt = img.alt;
-      lightbox.showModal();
+    const formatCount = (value) => {
+      const num = Math.max(0, Number.parseInt(value, 10) || 0);
+      return `guests = #${String(num).padStart(4, '0')}`;
+    };
+
+    const readLocalCount = () => {
+      try {
+        const stored = Number.parseInt(localStorage.getItem(STORAGE_KEY), 10);
+        return Number.isFinite(stored) && stored >= 0 ? stored : 0;
+      } catch {
+        return 0;
+      }
+    };
+
+    const writeLocalCount = (value) => {
+      try {
+        localStorage.setItem(STORAGE_KEY, String(value));
+      } catch {
+        // Ignore storage errors in restricted contexts
+      }
+    };
+
+    let count = readLocalCount();
+    try {
+      if (!sessionStorage.getItem(SESSION_KEY)) {
+        count += 1;
+        writeLocalCount(count);
+        sessionStorage.setItem(SESSION_KEY, '1');
+      }
+    } catch {
+      count = Math.max(1, count);
+    }
+
+    counterEl.textContent = formatCount(count);
+
+    if (typeof fetch !== 'function') return;
+
+    fetch('/api/guests', { headers: { Accept: 'application/json' } })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data || typeof data !== 'object') return;
+        const remoteCount = Number.parseInt(
+          data.count ?? data.guests ?? data.total,
+          10
+        );
+        if (Number.isFinite(remoteCount) && remoteCount >= 0) {
+          writeLocalCount(remoteCount);
+          counterEl.textContent = formatCount(remoteCount);
+        }
+      })
+      .catch(() => {
+        // No backend endpoint available; keep localStorage fallback
+      });
+  };
+
+  /* =========================================
+     Lightbox (/photos/ & /now/)
+     ========================================= */
+
+  const initLightbox = () => {
+    const photoGrid = document.querySelector('.photo-grid');
+    const nowGrid = document.querySelector('.now-grid');
+    const container = photoGrid || nowGrid;
+    if (!container) return;
+
+    const itemSelector = photoGrid ? '.photo-tile' : '.now-item--zoomable';
+    const isSvgMode = Boolean(nowGrid);
+
+    const backdrop = document.createElement('div');
+    backdrop.className = 'lightbox';
+    backdrop.setAttribute('role', 'dialog');
+    backdrop.setAttribute('aria-modal', 'true');
+    backdrop.setAttribute('aria-label', isSvgMode ? 'Object preview' : 'Photo preview');
+    backdrop.hidden = true;
+
+    const previewImg = document.createElement('img');
+    previewImg.className = 'lightbox-img';
+    previewImg.alt = '';
+    backdrop.appendChild(previewImg);
+    document.body.appendChild(backdrop);
+
+    let lastFocused = null;
+
+    const openLightbox = (img) => {
+      lastFocused = document.activeElement;
+      previewImg.classList.toggle('lightbox-img--svg', isSvgMode);
+      previewImg.src = img.currentSrc || img.src;
+      previewImg.alt = img.alt || '';
+      backdrop.hidden = false;
+      requestAnimationFrame(() => backdrop.classList.add('is-open'));
+    };
+
+    const closeLightbox = () => {
+      if (backdrop.hidden) return;
+      backdrop.classList.remove('is-open');
+      backdrop.hidden = true;
+      previewImg.removeAttribute('src');
+      previewImg.classList.remove('lightbox-img--svg');
+      if (lastFocused && typeof lastFocused.focus === 'function') {
+        lastFocused.focus();
+      }
+      lastFocused = null;
+    };
+
+    container.querySelectorAll(itemSelector).forEach((item) => {
+      item.setAttribute('tabindex', '0');
+      item.setAttribute('role', 'button');
+      if (!item.getAttribute('aria-label')) {
+        const img = item.querySelector('img');
+        const label = img && img.alt ? `View ${img.alt}` : 'View photo';
+        item.setAttribute('aria-label', label);
+      }
     });
 
-    cols[index % 3].appendChild(img);
-  });
-}
+    container.addEventListener('click', (event) => {
+      const item = event.target.closest(itemSelector);
+      if (!item) return;
+      const img = item.querySelector('img');
+      if (img) openLightbox(img);
+    });
 
-if (lightbox) {
-  lightbox.addEventListener("click", () => {
-    lightbox.close();
-  });
+    container.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      const item = event.target.closest(itemSelector);
+      if (!item) return;
+      event.preventDefault();
+      const img = item.querySelector('img');
+      if (img) openLightbox(img);
+    });
 
-  lightbox.addEventListener("close", () => {
-    if (lightboxImg) lightboxImg.src = "";
-  });
-}
+    backdrop.addEventListener('click', (event) => {
+      if (event.target === backdrop) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !backdrop.hidden) {
+        closeLightbox();
+      }
+    });
+  };
+
+  /* =========================================
+     Scroll-Up Return Nudge (/photos/)
+     ========================================= */
+
+  const initReturnNudge = () => {
+    const returnBtn = document.getElementById('return-top');
+    const zineCol = document.querySelector('.zine-column');
+    const windowInner = document.querySelector('.window-inner');
+    if (!returnBtn || !zineCol) return;
+
+    const THRESHOLD = 400;
+    const TOP_HIDE_THRESHOLD = 16;
+    const REVEAL_DELAY = 280;
+    const RETURN_SETTLE_DELAY = 200;
+    const HIDE_TRANSITION_MS = 240;
+
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    let lastScrollY = 0;
+    let revealTimer = null;
+    let hideTimer = null;
+    let returnLockTimer = null;
+    let isVisible = false;
+    let isReturningToTop = false;
+
+    const getCurrentScrollTop = () =>
+      Math.max(
+        window.scrollY || document.documentElement.scrollTop || 0,
+        zineCol.scrollTop || 0,
+        windowInner ? windowInner.scrollTop || 0 : 0
+      );
+
+    const clearRevealTimer = () => {
+      if (revealTimer) {
+        clearTimeout(revealTimer);
+        revealTimer = null;
+      }
+    };
+
+    const clearHideTimer = () => {
+      if (hideTimer) {
+        clearTimeout(hideTimer);
+        hideTimer = null;
+      }
+    };
+
+    const unlockReturnLock = () => {
+      if (returnLockTimer) {
+        clearTimeout(returnLockTimer);
+        returnLockTimer = null;
+      }
+      isReturningToTop = false;
+      lastScrollY = getCurrentScrollTop();
+    };
+
+    const scheduleReturnUnlock = () => {
+      if (returnLockTimer) {
+        clearTimeout(returnLockTimer);
+      }
+      returnLockTimer = setTimeout(unlockReturnLock, RETURN_SETTLE_DELAY);
+    };
+
+    const showPill = () => {
+      if (isVisible || isReturningToTop) return;
+      clearHideTimer();
+      isVisible = true;
+      returnBtn.hidden = false;
+      returnBtn.removeAttribute('aria-hidden');
+      returnBtn.removeAttribute('tabindex');
+      void returnBtn.offsetWidth;
+      requestAnimationFrame(() => {
+        if (isVisible && !isReturningToTop) {
+          returnBtn.classList.add('is-visible');
+        }
+      });
+    };
+
+    const hidePill = () => {
+      clearRevealTimer();
+      if (!isVisible) return;
+      isVisible = false;
+      if (document.activeElement === returnBtn) {
+        returnBtn.blur();
+      }
+      returnBtn.classList.remove('is-visible');
+      returnBtn.setAttribute('aria-hidden', 'true');
+      returnBtn.setAttribute('tabindex', '-1');
+      clearHideTimer();
+      if (reducedMotionQuery.matches) {
+        returnBtn.hidden = true;
+      } else {
+        hideTimer = setTimeout(() => {
+          hideTimer = null;
+          if (!isVisible) {
+            returnBtn.hidden = true;
+          }
+        }, HIDE_TRANSITION_MS);
+      }
+    };
+
+    const handleScroll = (currentY) => {
+      if (isReturningToTop) {
+        clearRevealTimer();
+        if (getCurrentScrollTop() <= 2) {
+          hidePill();
+          unlockReturnLock();
+          return;
+        }
+        if (currentY > lastScrollY + 4) {
+          unlockReturnLock();
+        } else {
+          scheduleReturnUnlock();
+          lastScrollY = currentY;
+          return;
+        }
+      }
+
+      if (currentY <= TOP_HIDE_THRESHOLD) {
+        hidePill();
+        lastScrollY = currentY;
+        return;
+      }
+
+      if (currentY > lastScrollY + 2) {
+        hidePill();
+      } else if (currentY < lastScrollY - 2 && currentY > THRESHOLD) {
+        if (!isVisible && !revealTimer) {
+          revealTimer = setTimeout(() => {
+            revealTimer = null;
+            showPill();
+          }, REVEAL_DELAY);
+        }
+      }
+
+      lastScrollY = currentY;
+    };
+
+    window.addEventListener(
+      'scroll',
+      () => handleScroll(window.scrollY || document.documentElement.scrollTop),
+      { passive: true }
+    );
+
+    zineCol.addEventListener(
+      'scroll',
+      () => handleScroll(zineCol.scrollTop),
+      { passive: true }
+    );
+
+    if (windowInner) {
+      windowInner.addEventListener(
+        'scroll',
+        () => handleScroll(windowInner.scrollTop),
+        { passive: true }
+      );
+    }
+
+    const handleScrollEnd = () => {
+      if (isReturningToTop) {
+        unlockReturnLock();
+      }
+    };
+
+    window.addEventListener('scrollend', handleScrollEnd, { passive: true });
+    zineCol.addEventListener('scrollend', handleScrollEnd, { passive: true });
+    if (windowInner) {
+      windowInner.addEventListener('scrollend', handleScrollEnd, { passive: true });
+    }
+
+    returnBtn.addEventListener('click', () => {
+      isReturningToTop = true;
+      hidePill();
+      scheduleReturnUnlock();
+      const behavior = reducedMotionQuery.matches ? 'auto' : 'smooth';
+
+      if (windowInner && windowInner.scrollTop > 0) {
+        windowInner.scrollTo({ top: 0, behavior });
+      }
+      if (zineCol.scrollTop > 0) {
+        zineCol.scrollTo({ top: 0, behavior });
+      }
+      if ((window.scrollY || document.documentElement.scrollTop) > 0) {
+        window.scrollTo({ top: 0, behavior });
+      }
+    });
+  };
+
+  /* =========================================
+     Desktop Cursor Trail (#675950)
+     ========================================= */
+
+  const initCursorTrail = () => {
+    const desktopQuery = window.matchMedia('(min-width: 768px) and (pointer: fine)');
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const POOL_SIZE = 14;
+    const MIN_DISTANCE_SQ = 100; // 10px
+    const MIN_INTERVAL_MS = 22;
+    const FAST_SCROLL_SPEED = 0.6; // px/ms
+    const FAST_SCROLL_STEP = 24; // px
+    const SCROLL_PAUSE_MS = 140;
+
+    const pool = [];
+    let poolIndex = 0;
+    let isEnabled = false;
+    let lastX = null;
+    let lastY = null;
+    let lastSpawnTime = 0;
+    let scrollPauseUntil = 0;
+    let lastScrollTime = 0;
+    const scrollPositions = new WeakMap();
+
+    const ensurePool = () => {
+      if (pool.length > 0) return;
+      for (let i = 0; i < POOL_SIZE; i += 1) {
+        const dot = document.createElement('span');
+        dot.className = 'cursor-trail-dot';
+        dot.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(dot);
+        pool.push(dot);
+      }
+    };
+
+    const hideAllDots = () => {
+      lastX = null;
+      lastY = null;
+      for (let i = 0; i < pool.length; i += 1) {
+        const dot = pool[i];
+        dot.style.transition = 'none';
+        dot.style.opacity = '0';
+      }
+    };
+
+    const spawnDot = (x, y) => {
+      ensurePool();
+      const dot = pool[poolIndex];
+      poolIndex = (poolIndex + 1) % POOL_SIZE;
+
+      dot.style.transition = 'none';
+      dot.style.opacity = '0.28';
+      dot.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(1)`;
+      void dot.offsetWidth;
+      dot.style.transition = '';
+      dot.style.opacity = '0';
+      dot.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(0.25)`;
+    };
+
+    const handleMouseMove = (event) => {
+      if (!isEnabled) return;
+      const now = performance.now();
+      if (now < scrollPauseUntil) {
+        lastX = event.clientX;
+        lastY = event.clientY;
+        return;
+      }
+
+      if (lastX !== null && lastY !== null) {
+        const dx = event.clientX - lastX;
+        const dy = event.clientY - lastY;
+        if (dx * dx + dy * dy < MIN_DISTANCE_SQ && now - lastSpawnTime < MIN_INTERVAL_MS) {
+          return;
+        }
+        if (dx * dx + dy * dy < 16) return;
+      }
+
+      lastX = event.clientX;
+      lastY = event.clientY;
+      lastSpawnTime = now;
+      spawnDot(event.clientX, event.clientY);
+    };
+
+    const handleScroll = (event) => {
+      if (!isEnabled) return;
+      const target = event.target === document ? document.documentElement : event.target;
+      if (!target || typeof target.scrollTop !== 'number') return;
+
+      const now = performance.now();
+      const currentTop = target.scrollTop;
+      const prevTop = scrollPositions.get(target);
+      scrollPositions.set(target, currentTop);
+
+      if (prevTop !== undefined) {
+        const delta = Math.abs(currentTop - prevTop);
+        const dt = Math.max(now - lastScrollTime, 1);
+        if (delta >= FAST_SCROLL_STEP || delta / dt >= FAST_SCROLL_SPEED) {
+          scrollPauseUntil = now + SCROLL_PAUSE_MS;
+          hideAllDots();
+        }
+      }
+      lastScrollTime = now;
+    };
+
+    const updateEnabled = () => {
+      const shouldEnable = desktopQuery.matches && !reducedMotionQuery.matches;
+      if (shouldEnable === isEnabled) return;
+      isEnabled = shouldEnable;
+      if (isEnabled) {
+        ensurePool();
+      } else {
+        hideAllDots();
+      }
+    };
+
+    updateEnabled();
+
+    if (typeof desktopQuery.addEventListener === 'function') {
+      desktopQuery.addEventListener('change', updateEnabled);
+      reducedMotionQuery.addEventListener('change', updateEnabled);
+    }
+
+    document.addEventListener('mousemove', handleMouseMove, { passive: true });
+    document.addEventListener('mouseleave', hideAllDots);
+    window.addEventListener('blur', hideAllDots);
+    document.addEventListener('scroll', handleScroll, { passive: true, capture: true });
+  };
+
+  /* =========================================
+     Init
+     ========================================= */
+
+  initGuestCounter();
+  initLightbox();
+  initReturnNudge();
+  initCursorTrail();
+})();

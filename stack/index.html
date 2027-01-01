@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>wavema.wiki - stack</title>
+  <meta name="description" content="Tech stack behind wavema.wiki.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/assets/svg/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+</head>
+<body>
+  <div class="window-frame">
+    <header class="window-titlebar" aria-hidden="true">
+      <span class="window-guests" id="guest-counter">guests = #0000</span>
+      <span class="window-title">ema@cachyOS ~ uptime</span>
+      <div class="window-dots">
+        <span class="window-dot window-dot--sage"></span>
+        <span class="window-dot window-dot--yellow"></span>
+        <span class="window-dot window-dot--purple"></span>
+      </div>
+    </header>
+
+    <div class="window-inner">
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a href="/projects/" class="pill">projects</a>
+        <a href="/" class="nav-avatar" aria-label="Home">
+          <img src="/assets/svg/pawn-avatar.svg" alt="">
+        </a>
+        <a href="/photos/" class="pill">photos</a>
+      </nav>
+
+      <main class="zine-column">
+
+        <section class="slash-bubble" aria-label="Tech stack">
+          <p>framework-free static site in plain HTML, CSS, and JS, set in Bitter with Figma-edited visuals, self-hosted on Caddy inside an Ubuntu Server LXC on Proxmox</p>
+        </section>
+
+        <div class="slash-visual slash-visual--stack">
+          <img src="/assets/svg/tech%20stack%20balancing.svg" alt="Balancing tech stack illustration">
+        </div>
+
+      </main>
+
+      <footer class="site-footer">
+        v2.0.0 • MIT licensed
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

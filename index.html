@@ -1,78 +1,81 @@
 <!DOCTYPE html>
-
 <html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>wavema.wiki</title>
+  <meta name="description" content="Ciao! I'm Emanuele Armari, a Bologna-based student into personal projects and photography.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/assets/svg/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+</head>
+<body>
+  <div class="window-frame">
+    <header class="window-titlebar" aria-hidden="true">
+      <span class="window-guests" id="guest-counter">guests = #0000</span>
+      <span class="window-title">ema@cachyOS ~ whoami</span>
+      <div class="window-dots">
+        <span class="window-dot window-dot--sage"></span>
+        <span class="window-dot window-dot--yellow"></span>
+        <span class="window-dot window-dot--purple"></span>
+      </div>
+    </header>
 
-    <head>
+    <div class="window-inner">
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a href="/projects/" class="pill">projects</a>
+        <a href="/" class="nav-avatar active" aria-current="page" aria-label="Home">
+          <img src="/assets/svg/pawn-avatar.svg" alt="">
+        </a>
+        <a href="/photos/" class="pill">photos</a>
+      </nav>
 
-        <title>wavema</title>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="Personal website of Emanuele Armari.">
-        <link rel="icon" type="image/png" href="images/favicon.png">
-        <meta property="og:url" content="https://wavema.wiki">
-        <meta property="og:title" content="wavema">
-        <meta property="og:description" content="Personal website of Emanuele Armari.">
-        <meta property="og:type" content="website">
-        <meta property="og:image" content="https://wavema.wiki/images/logo.png">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="style.css">
-    
-    </head>
+      <main class="zine-column">
 
-    <body>
+        <section class="bio-card" aria-label="Introduction">
+          <p class="bio-greeting">Ciao! I'm</p>
+          <h1 class="bio-name">EMANUELE ARMARI</h1>
+          <p class="bio-tagline">Bologna-based student into personal projects and photography</p>
+        </section>
 
-        <header class="site-header">
-            <nav class="top-nav" aria-label="Main navigation">
-                <a href="projects.html" class="nav-pill">projects</a>
-                <a href="index.html" class="nav-avatar active" aria-label="Home">
-                    <img src="images/avatar.png">
-                </a>
-                <a href="photos.html" class="nav-pill">photos</a>
-            </nav>
-        </header>
+        <a href="/curriculum.pdf" class="pill cv-pill">CV</a>
 
-        <main class="page-main">
-        <!-- 1. Sage Green Intro Card -->
-            <section class="intro-card" aria-label="Introduction">
-                <p class="intro-greeting">Hi I’m</p>
-                <h1 class="intro-name">EMANUELE ARMARI</h1>
-                <p class="intro-bio">
-                Bologna-based high school student @ Liceo Copernico working on personal
-                projects and research, with a passion for photography
-                </p>
-            </section>
+        <nav class="social-bar" aria-label="Social links">
+          <a href="https://www.linkedin.com/in/emanuele-armari-9242b737a/" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <img src="/assets/svg/linkedin-logo.svg" alt="">
+          </a>
+          <a href="https://github.com/ema-armari" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <img src="/assets/svg/github-logo.svg" alt="">
+          </a>
+          <a href="https://www.instagram.com/emaarmari" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <img src="/assets/svg/instagram-logo.svg" alt="">
+          </a>
+          <a href="mailto:ema.armari@gmail.com?subject=1.%20e4" class="social-btn" aria-label="Email">
+            <img src="/assets/svg/mailto-logo.svg" alt="">
+          </a>
+        </nav>
 
-        <!-- 2. Yellow Social Links Strip -->
-            <section class="links-card" aria-label="Social links">
-                <a href="https://github.com/ema-armari" class="link-tile" aria-label="GitHub">
-                <img src="images/icon-github.svg" alt="github logo">
-                </a>
-                <a href="https://instagram.com/emaarmari" class="link-tile" aria-label="Instagram">
-                <img src="images/icon-instagram.svg" alt="instagram logo">
-                </a>
-                <a href="https://linkedin.com/in/emanuele-armari-9242b737a/" class="link-tile" aria-label="LinkedIn">
-                <img src="images/icon-linkedin.svg" alt="linkedin logo">
-                </a>
-                <a href="mailto:ema.armari@gmail.com" class="link-tile" aria-label="Email">
-                <img src="images/icon-mail.svg" alt="email logo">
-                </a>
-            </section>
+        <section class="interests-card" aria-label="Interests">
+          <p><a href="https://www.strava.com/athletes/142929761" target="_blank" rel="noopener noreferrer">TRAINING</a></p>
+          <p><a href="https://music.apple.com/profile/emaarmari" target="_blank" rel="noopener noreferrer">MUSIC</a> • <a href="https://www.chess.com/member/ema_armari" target="_blank" rel="noopener noreferrer">CHESS</a></p>
+          <p><a href="https://app.thestorygraph.com/profile/emaarmari" target="_blank" rel="noopener noreferrer">LITERATURE</a> • CUBING</p>
+        </section>
 
-        <!-- 3. Yellow Experience Card -->
-            <section class="experience-card" aria-label="Experience">
-                <p class="experience-label">my experience:</p>
-                <p class="experience-role">student @ Liceo Copernico (STEM)</p>
-                <a href="curriculum.pdf" class="curriculum-pill">curriculum</a>
-            </section>
+        <nav class="slash-nav" aria-label="Slashpages">
+          <a href="/now/" class="pill">/now</a>
+          <a href="/ai/" class="pill">/ai</a>
+          <a href="/stack/" class="pill">/stack</a>
+        </nav>
 
-        </main>
+      </main>
 
-        <footer class="site-footer">
-            <p>2026 ©</p>
-        </footer>
-
-    </body>
-
+      <footer class="site-footer">
+        v2.0.0 • MIT licensed
+      </footer>
+    </div>
+  </div>
+</body>
 </html>
