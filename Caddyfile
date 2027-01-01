@@ -1,0 +1,32 @@
+# Caddy configuration for wavema.wiki (Ubuntu LXC / Cloudflare Tunnel)
+# Update `root *` below to match your deployed site directory if needed.
+
+:80, wavema.wiki {
+	root * /var/www/wavema.wiki
+	file_server
+
+	encode zstd gzip
+
+	# SVGs (favicon, icons, illustrations): revalidate via ETag (304) so updates appear right away
+	@svg_assets path /assets/svg/*
+	header @svg_assets Cache-Control "public, max-age=0, must-revalidate"
+
+	# Heavy static media (photos, project thumbnails): cache for 1 year
+	@immutable_assets path /assets/photos/* /assets/projects/*
+	header @immutable_assets Cache-Control "public, max-age=31536000, immutable"
+
+	# Stylesheets, scripts, and PDF: cache for 7 days with background revalidation
+	@static_code path *.css *.js *.pdf
+	header @static_code Cache-Control "public, max-age=604800, stale-while-revalidate=86400"
+
+	# Service worker script must always revalidate so cache updates propagate cleanly
+	@service_worker path /sw.js
+	header @service_worker Cache-Control "public, max-age=0, must-revalidate"
+
+	# HTML documents: revalidate via ETag (304 Not Modified) while staying fresh on deploy
+	@html_docs {
+		path / */ *.html
+		not path /assets/* *.css *.js *.pdf
+	}
+	header @html_docs Cache-Control "public, max-age=0, must-revalidate"
+}

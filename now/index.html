@@ -7,8 +7,11 @@
   <meta name="description" content="What Emanuele Armari is up to right now.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://www.chess.com" crossorigin>
+  <link rel="dns-prefetch" href="https://www.chess.com">
   <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/svg+xml" href="/assets/svg/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="/assets/svg/favicon.svg?v=3">
+  <link rel="shortcut icon" type="image/svg+xml" href="/assets/svg/favicon.svg?v=3">
   <link rel="stylesheet" href="/style.css">
   <script src="/script.js" defer></script>
 </head>
@@ -28,7 +31,7 @@
       <nav class="top-nav" aria-label="Primary navigation">
         <a href="/projects/" class="pill">projects</a>
         <a href="/" class="nav-avatar" aria-label="Home">
-          <img src="/assets/svg/pawn-avatar.svg" alt="">
+          <img src="/assets/svg/pawn-avatar.svg" alt="" decoding="async">
         </a>
         <a href="/photos/" class="pill">photos</a>
       </nav>
@@ -44,17 +47,37 @@
 
         <section class="now-grid" aria-label="Current interests">
           <div class="now-item now-item--vinyl">
-            <img src="/assets/svg/vinyl.svg" alt="Random Access Memories vinyl record">
+            <img src="/assets/svg/vinyl.svg" alt="Random Access Memories vinyl record" decoding="async">
           </div>
-          <div class="now-item now-item--cube now-item--zoomable">
-            <img src="/assets/svg/rubiks-cube.svg" alt="3x3 Rubik's cube with 42s personal best">
+          <div class="now-item now-item--cube">
+            <img src="/assets/svg/rubiks-cube.svg" alt="3x3 Rubik's cube with 42s personal best" decoding="async">
           </div>
-          <div class="now-item now-item--book now-item--zoomable">
-            <img src="/assets/svg/book.svg" alt="The Stranger by Albert Camus">
+          <div class="now-item now-item--book">
+            <img src="/assets/svg/book.svg" alt="The Stranger by Albert Camus" decoding="async">
           </div>
-          <div class="now-item now-item--chess now-item--zoomable">
-            <img src="/assets/svg/chess-game-move.svg" alt="Chessboard position">
-          </div>
+        </section>
+
+        <section class="now-chess" aria-label="Chess game">
+          <iframe
+            id="16822856"
+            class="chess-embed"
+            title="Chess.com game: ema_armari vs. Coach-David"
+            allowtransparency="true"
+            frameborder="0"
+            src="https://www.chess.com/emboard?id=16822856"
+          ></iframe>
+          <script nonce="chesscom-diagram">
+            window.addEventListener("message", (e) => {
+              if (e.data && String(e.data.id) === "16822856") {
+                const frame = document.getElementById("16822856");
+                const h = Number(e.data.frameHeight);
+                if (frame && Number.isFinite(h) && h > 0) {
+                  frame.style.height = `${h + 37}px`;
+                  frame.classList.add("is-loaded");
+                }
+              }
+            });
+          </script>
         </section>
 
       </main>
