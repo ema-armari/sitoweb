@@ -68,5 +68,6 @@ duplicated project-template.html and rebuilt Building my personal website.html i
 
 - **Goal:** complete overhaul and release of v2.0.0
 - **Progress:** new UI/UX, more features and customization, more animations, more interactivity, full proper desktop design,
-research of concepts and inspiration, brainstorming
+research of concepts and inspiration, brainstorming. Caching implementation, Caddyfile specific for Caddy self-hosting in 
+Ubuntu in a proxmox CT, new assets (redesigned svgs) and new file format adoption for images (WebP)
 - **Challenges**: "return" button functionality blinking (JavaScript)
