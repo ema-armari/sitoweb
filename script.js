@@ -2,6 +2,112 @@
   'use strict';
 
   /* =========================================
+     Shared Helpers
+     ========================================= */
+
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const pageLoadCallbacks = [];
+  const pointerMoveCallbacks = [];
+  const pointerLeaveCallbacks = [];
+  const reducedMotionCallbacks = [];
+  let pageLoadBound = false;
+  let pointerMoveBound = false;
+  let pointerLeaveBound = false;
+  let reducedMotionBound = false;
+
+  // `store` is 'localStorage' or 'sessionStorage'; the property lookup itself can throw
+  const safeGet = (store, key) => {
+    try {
+      return window[store].getItem(key);
+    } catch {
+      return null;
+    }
+  };
+
+  const safeSet = (store, key, value) => {
+    try {
+      window[store].setItem(key, value);
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+  };
+
+  const isSlowConnection = () => {
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    return Boolean(
+      conn && (conn.saveData || conn.effectiveType === '2g' || conn.effectiveType === 'slow-2g')
+    );
+  };
+
+  const onPageLoad = (fn) => {
+    if (document.readyState === 'complete') {
+      fn();
+      return;
+    }
+    pageLoadCallbacks.push(fn);
+    if (!pageLoadBound) {
+      pageLoadBound = true;
+      window.addEventListener(
+        'load',
+        () => {
+          pageLoadCallbacks.splice(0).forEach((cb) => cb());
+        },
+        { once: true }
+      );
+    }
+  };
+
+  const onPointerMove = (fn) => {
+    pointerMoveCallbacks.push(fn);
+    if (!pointerMoveBound) {
+      pointerMoveBound = true;
+      document.addEventListener(
+        'mousemove',
+        (event) => {
+          pointerMoveCallbacks.forEach((cb) => cb(event));
+        },
+        { passive: true }
+      );
+    }
+  };
+
+  const onPointerLeave = (fn) => {
+    pointerLeaveCallbacks.push(fn);
+    if (!pointerLeaveBound) {
+      pointerLeaveBound = true;
+      const notify = () => pointerLeaveCallbacks.forEach((cb) => cb());
+      document.addEventListener('mouseleave', notify);
+      window.addEventListener('blur', notify);
+    }
+  };
+
+  const onMediaChange = (query, fn) => {
+    if (typeof query.addEventListener === 'function') {
+      query.addEventListener('change', fn);
+    }
+  };
+
+  const onReducedMotionChange = (fn) => {
+    reducedMotionCallbacks.push(fn);
+    if (!reducedMotionBound) {
+      reducedMotionBound = true;
+      onMediaChange(reducedMotionQuery, (event) => {
+        reducedMotionCallbacks.forEach((cb) => cb(event));
+      });
+    }
+  };
+
+  const runWhenIdle = (fn, timeout, fallbackDelay) => {
+    if (typeof requestIdleCallback === 'function') {
+      requestIdleCallback(fn, { timeout });
+    } else {
+      setTimeout(fn, fallbackDelay);
+    }
+  };
+
+  const getWindowScrollTop = () => window.scrollY || document.documentElement.scrollTop || 0;
+
+  /* =========================================
      Guest Counter
      ========================================= */
 
@@ -19,21 +125,11 @@
     };
 
     const readLocalCount = () => {
-      try {
-        const stored = Number.parseInt(localStorage.getItem(STORAGE_KEY), 10);
-        return Number.isFinite(stored) && stored >= 0 ? stored : 0;
-      } catch {
-        return 0;
-      }
+      const stored = Number.parseInt(safeGet('localStorage', STORAGE_KEY), 10);
+      return Number.isFinite(stored) && stored >= 0 ? stored : 0;
     };
 
-    const writeLocalCount = (value) => {
-      try {
-        localStorage.setItem(STORAGE_KEY, String(value));
-      } catch {
-        // Ignore storage errors in restricted contexts
-      }
-    };
+    const writeLocalCount = (value) => safeSet('localStorage', STORAGE_KEY, String(value));
 
     let count = readLocalCount();
     try {
@@ -49,19 +145,14 @@
     counterEl.textContent = formatCount(count);
 
     if (typeof fetch !== 'function') return;
+    if (safeGet('sessionStorage', API_STATUS_KEY) === 'unavailable') return;
 
-    try {
-      if (sessionStorage.getItem(API_STATUS_KEY) === 'unavailable') return;
-    } catch {
-      // Ignore storage access restrictions
-    }
+    const markApiUnavailable = () => safeSet('sessionStorage', API_STATUS_KEY, 'unavailable');
 
     fetch('/api/guests', { headers: { Accept: 'application/json' } })
       .then((res) => {
         if (!res.ok) {
-          try {
-            sessionStorage.setItem(API_STATUS_KEY, 'unavailable');
-          } catch {}
+          markApiUnavailable();
           return null;
         }
         return res.json();
@@ -77,11 +168,7 @@
           counterEl.textContent = formatCount(remoteCount);
         }
       })
-      .catch(() => {
-        try {
-          sessionStorage.setItem(API_STATUS_KEY, 'unavailable');
-        } catch {}
-      });
+      .catch(markApiUnavailable);
   };
 
   /* =========================================
@@ -91,16 +178,10 @@
   const initPhotoPreloader = () => {
     // Skip on /photos/ itself so native lazy-loading manages below-the-fold bandwidth
     if (document.querySelector('.photo-grid')) return;
-
-    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    if (conn && (conn.saveData || conn.effectiveType === '2g' || conn.effectiveType === 'slow-2g')) {
-      return;
-    }
+    if (isSlowConnection()) return;
 
     const WARMED_KEY = 'wavema_photos_warmed';
-    try {
-      if (sessionStorage.getItem(WARMED_KEY) === '1') return;
-    } catch {}
+    if (safeGet('sessionStorage', WARMED_KEY) === '1') return;
 
     // Preload only the initial visible grid cycle (16 photos) to avoid saturating memory/bandwidth
     const PRELOAD_LIMIT = 16;
@@ -112,18 +193,15 @@
 
       const loadNext = () => {
         if (cursor >= urls.length) {
-          try {
-            sessionStorage.setItem(WARMED_KEY, '1');
-          } catch {}
+          safeSet('sessionStorage', WARMED_KEY, '1');
           return;
         }
         const url = urls[cursor];
         cursor += 1;
         const img = new Image();
         img.decoding = 'async';
-        const done = () => loadNext();
-        img.addEventListener('load', done, { once: true });
-        img.addEventListener('error', done, { once: true });
+        img.addEventListener('load', loadNext, { once: true });
+        img.addEventListener('error', loadNext, { once: true });
         img.src = url;
       };
 
@@ -152,19 +230,7 @@
         });
     };
 
-    const scheduleIdle = () => {
-      if (typeof requestIdleCallback === 'function') {
-        requestIdleCallback(startPreload, { timeout: 2500 });
-      } else {
-        setTimeout(startPreload, 600);
-      }
-    };
-
-    if (document.readyState === 'complete') {
-      scheduleIdle();
-    } else {
-      window.addEventListener('load', scheduleIdle, { once: true });
-    }
+    onPageLoad(() => runWhenIdle(startPreload, 2500, 600));
   };
 
   /* =========================================
@@ -206,16 +272,11 @@
     document.addEventListener('touchstart', handleIntent, { passive: true });
 
     if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.protocol === 'http:')) {
-      const registerSW = () => {
+      onPageLoad(() => {
         navigator.serviceWorker.register('/sw.js').catch(() => {
           // Ignore registration errors in unsupported/restricted environments
         });
-      };
-      if (document.readyState === 'complete') {
-        registerSW();
-      } else {
-        window.addEventListener('load', registerSW, { once: true });
-      }
+      });
     }
   };
 
@@ -261,10 +322,20 @@
     const grid = photoGrid || nowGrid;
     if (!grid) return;
 
-    const isSvgGrid = Boolean(!photoGrid && nowGrid);
+    const isSvgGrid = !photoGrid;
     const itemSelector = isSvgGrid ? '.now-item' : '.photo-tile';
+    const noun = isSvgGrid ? 'item' : 'photo';
     const items = Array.from(grid.querySelectorAll(itemSelector));
     const hasNav = items.length > 1;
+
+    const createNavButton = (symbol, label) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'lightbox-nav-btn';
+      button.textContent = symbol;
+      button.setAttribute('aria-label', label);
+      return button;
+    };
 
     const backdrop = document.createElement('div');
     backdrop.className = isSvgGrid ? 'lightbox lightbox--svg' : 'lightbox';
@@ -289,26 +360,15 @@
     nav.className = 'lightbox-nav';
     nav.hidden = !hasNav;
 
-    const prevBtn = document.createElement('button');
-    prevBtn.type = 'button';
-    prevBtn.className = 'lightbox-nav-btn';
-    prevBtn.textContent = '◀';
-    prevBtn.setAttribute('aria-label', isSvgGrid ? 'Previous item' : 'Previous photo');
+    const prevBtn = createNavButton('◀', `Previous ${noun}`);
+    const nextBtn = createNavButton('▶', `Next ${noun}`);
 
     const sep = document.createElement('span');
     sep.className = 'lightbox-nav-sep';
     sep.setAttribute('aria-hidden', 'true');
     sep.textContent = '|';
 
-    const nextBtn = document.createElement('button');
-    nextBtn.type = 'button';
-    nextBtn.className = 'lightbox-nav-btn';
-    nextBtn.textContent = '▶';
-    nextBtn.setAttribute('aria-label', isSvgGrid ? 'Next item' : 'Next photo');
-
-    nav.appendChild(prevBtn);
-    nav.appendChild(sep);
-    nav.appendChild(nextBtn);
+    nav.append(prevBtn, sep, nextBtn);
     content.appendChild(nav);
 
     backdrop.appendChild(content);
@@ -320,6 +380,8 @@
     let touchStartX = null;
     let touchStartY = null;
 
+    const getImageSource = (img) => img.currentSrc || img.src;
+
     const preloadAdjacent = (index) => {
       if (!hasNav) return;
       const prevIdx = (index - 1 + items.length) % items.length;
@@ -327,7 +389,7 @@
       [prevIdx, nextIdx].forEach((idx) => {
         const adjImg = items[idx].querySelector('img');
         if (!adjImg) return;
-        const src = adjImg.currentSrc || adjImg.src;
+        const src = getImageSource(adjImg);
         if (!src) return;
         const pre = new Image();
         pre.src = src;
@@ -340,7 +402,7 @@
       const targetImg = items[currentIndex].querySelector('img');
       if (!targetImg) return;
 
-      const src = targetImg.currentSrc || targetImg.src;
+      const src = getImageSource(targetImg);
       const alt = targetImg.alt || '';
       const token = ++loadToken;
 
@@ -486,8 +548,6 @@
     const RETURN_SETTLE_DELAY = 200;
     const HIDE_TRANSITION_MS = 240;
 
-    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-
     let lastScrollY = 0;
     let revealTimer = null;
     let hideTimer = null;
@@ -495,12 +555,17 @@
     let isVisible = false;
     let isReturningToTop = false;
 
+    // Every element that can scroll the page, paired with how to read its offset
+    const scrollSources = [
+      { target: window, getTop: getWindowScrollTop },
+      { target: zineCol, getTop: () => zineCol.scrollTop || 0 },
+    ];
+    if (windowInner) {
+      scrollSources.push({ target: windowInner, getTop: () => windowInner.scrollTop || 0 });
+    }
+
     const getCurrentScrollTop = () =>
-      Math.max(
-        window.scrollY || document.documentElement.scrollTop || 0,
-        zineCol.scrollTop || 0,
-        windowInner ? windowInner.scrollTop || 0 : 0
-      );
+      Math.max(...scrollSources.map(({ getTop }) => getTop()));
 
     const clearRevealTimer = () => {
       if (revealTimer) {
@@ -607,37 +672,16 @@
       lastScrollY = currentY;
     };
 
-    window.addEventListener(
-      'scroll',
-      () => handleScroll(window.scrollY || document.documentElement.scrollTop),
-      { passive: true }
-    );
-
-    zineCol.addEventListener(
-      'scroll',
-      () => handleScroll(zineCol.scrollTop),
-      { passive: true }
-    );
-
-    if (windowInner) {
-      windowInner.addEventListener(
-        'scroll',
-        () => handleScroll(windowInner.scrollTop),
-        { passive: true }
-      );
-    }
-
     const handleScrollEnd = () => {
       if (isReturningToTop) {
         unlockReturnLock();
       }
     };
 
-    window.addEventListener('scrollend', handleScrollEnd, { passive: true });
-    zineCol.addEventListener('scrollend', handleScrollEnd, { passive: true });
-    if (windowInner) {
-      windowInner.addEventListener('scrollend', handleScrollEnd, { passive: true });
-    }
+    scrollSources.forEach(({ target, getTop }) => {
+      target.addEventListener('scroll', () => handleScroll(getTop()), { passive: true });
+      target.addEventListener('scrollend', handleScrollEnd, { passive: true });
+    });
 
     returnBtn.addEventListener('click', () => {
       isReturningToTop = true;
@@ -645,15 +689,11 @@
       scheduleReturnUnlock();
       const behavior = reducedMotionQuery.matches ? 'auto' : 'smooth';
 
-      if (windowInner && windowInner.scrollTop > 0) {
-        windowInner.scrollTo({ top: 0, behavior });
-      }
-      if (zineCol.scrollTop > 0) {
-        zineCol.scrollTo({ top: 0, behavior });
-      }
-      if ((window.scrollY || document.documentElement.scrollTop) > 0) {
-        window.scrollTo({ top: 0, behavior });
-      }
+      scrollSources.forEach(({ target, getTop }) => {
+        if (getTop() > 0) {
+          target.scrollTo({ top: 0, behavior });
+        }
+      });
     });
   };
 
@@ -663,7 +703,6 @@
 
   const initCursorTrail = () => {
     const desktopQuery = window.matchMedia('(min-width: 768px) and (pointer: fine)');
-    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     const POOL_SIZE = 14;
     const MIN_DISTANCE_SQ = 100; // 10px
@@ -696,11 +735,10 @@
     const hideAllDots = () => {
       lastX = null;
       lastY = null;
-      for (let i = 0; i < pool.length; i += 1) {
-        const dot = pool[i];
+      pool.forEach((dot) => {
         dot.style.transition = 'none';
         dot.style.opacity = '0';
-      }
+      });
     };
 
     const spawnDot = (x, y) => {
@@ -775,14 +813,11 @@
 
     updateEnabled();
 
-    if (typeof desktopQuery.addEventListener === 'function') {
-      desktopQuery.addEventListener('change', updateEnabled);
-      reducedMotionQuery.addEventListener('change', updateEnabled);
-    }
+    onMediaChange(desktopQuery, updateEnabled);
+    onReducedMotionChange(updateEnabled);
 
-    document.addEventListener('mousemove', handleMouseMove, { passive: true });
-    document.addEventListener('mouseleave', hideAllDots);
-    window.addEventListener('blur', hideAllDots);
+    onPointerMove(handleMouseMove);
+    onPointerLeave(hideAllDots);
     document.addEventListener('scroll', handleScroll, { passive: true, capture: true });
   };
 
@@ -791,8 +826,9 @@
      ========================================= */
 
   const initChessEmbed = () => {
-    const CHESS_EMBED_URL = 'https://www.chess.com/emboard?id=16822856';
-    const frame = document.getElementById('16822856');
+    const CHESS_GAME_ID = '16822856';
+    const CHESS_EMBED_URL = `https://www.chess.com/emboard?id=${CHESS_GAME_ID}`;
+    const frame = document.getElementById(CHESS_GAME_ID);
 
     if (frame) {
       const wrapper = frame.closest('.now-chess');
@@ -817,7 +853,7 @@
       };
 
       window.addEventListener('message', (event) => {
-        if (event.data && String(event.data.id) === '16822856') {
+        if (event.data && String(event.data.id) === CHESS_GAME_ID) {
           const h = Number(event.data.frameHeight);
           if (Number.isFinite(h) && h > 0) {
             rawHeight = h + 37;
@@ -827,9 +863,7 @@
         }
       });
 
-      if (typeof desktopQuery.addEventListener === 'function') {
-        desktopQuery.addEventListener('change', applyHeight);
-      }
+      onMediaChange(desktopQuery, applyHeight);
 
       frame.addEventListener('load', () => {
         setTimeout(reveal, 160);
@@ -841,10 +875,7 @@
     }
 
     // On other pages, warm Chess.com embed connection & document on idle
-    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    if (conn && (conn.saveData || conn.effectiveType === '2g' || conn.effectiveType === 'slow-2g')) {
-      return;
-    }
+    if (isSlowConnection()) return;
 
     const warmChessEmbed = () => {
       if (!document.querySelector('link[rel="preconnect"][href="https://www.chess.com"]')) {
@@ -864,19 +895,7 @@
       }
     };
 
-    const scheduleIdle = () => {
-      if (typeof requestIdleCallback === 'function') {
-        requestIdleCallback(warmChessEmbed, { timeout: 2000 });
-      } else {
-        setTimeout(warmChessEmbed, 500);
-      }
-    };
-
-    if (document.readyState === 'complete') {
-      scheduleIdle();
-    } else {
-      window.addEventListener('load', scheduleIdle, { once: true });
-    }
+    onPageLoad(() => runWhenIdle(warmChessEmbed, 2000, 500));
   };
 
   /* =========================================
@@ -886,7 +905,6 @@
   const initBackgroundWaves = () => {
     const desktopPointerQuery = window.matchMedia('(min-width: 769px) and (pointer: fine)');
     const mobileQuery = window.matchMedia('(max-width: 768px)');
-    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const windowFrame = document.querySelector('.window-frame');
 
     const canvas = document.createElement('canvas');
@@ -1062,16 +1080,13 @@
       if (reducedMotionQuery.matches) drawFrame(0);
     }, { passive: true });
 
-    document.addEventListener('mousemove', handlePointerMove, { passive: true });
-    document.addEventListener('mouseleave', handlePointerLeave);
-    window.addEventListener('blur', handlePointerLeave);
+    onPointerMove(handlePointerMove);
+    onPointerLeave(handlePointerLeave);
     document.addEventListener('visibilitychange', syncState);
 
-    if (typeof desktopPointerQuery.addEventListener === 'function') {
-      desktopPointerQuery.addEventListener('change', syncState);
-      mobileQuery.addEventListener('change', syncState);
-      reducedMotionQuery.addEventListener('change', syncState);
-    }
+    onMediaChange(desktopPointerQuery, syncState);
+    onMediaChange(mobileQuery, syncState);
+    onReducedMotionChange(syncState);
 
     syncState();
   };

@@ -5,6 +5,12 @@
 	root * /var/www/wavema.wiki
 	file_server
 
+	handle_errors {
+		@404 expression `{err.status_code} == 404`
+		rewrite @404 /404.html
+		file_server
+	}
+
 	encode zstd gzip
 
 	# SVGs (favicon, icons, illustrations): revalidate via ETag (304) so updates appear right away

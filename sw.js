@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v2.3.1';
+const CACHE_VERSION = 'v2.3.2';
 const SHELL_CACHE = `wavema-shell-${CACHE_VERSION}`;
 const ASSET_CACHE = `wavema-assets-${CACHE_VERSION}`;
 const VALID_CACHES = new Set([SHELL_CACHE, ASSET_CACHE]);
@@ -13,7 +13,7 @@ const PRECACHE_URLS = [
   '/stack/',
   '/style.css',
   '/script.js',
-  '/assets/svg/favicon.svg?v=3',
+  '/assets/svg/favicon.svg?v=4',
   '/assets/svg/pawn-avatar.svg',
   '/assets/svg/linkedin-logo.svg',
   '/assets/svg/github-logo.svg',

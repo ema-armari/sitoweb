@@ -66,7 +66,7 @@ img {
 }
 
 /* =========================================
-   Responsive Shell (Continuous Mobile -> Desktop)
+   Responsive Shell (frameless mobile -> framed desktop window)
    ========================================= */
 
 .bg-waves {
@@ -88,22 +88,13 @@ img {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  border: none;
-  border-radius: 0;
-  padding: 0;
-  background-color: transparent;
 }
 
 .window-titlebar {
   display: none;
 }
 
-.window-guests {
-  display: none;
-}
-
 .window-title {
-  justify-self: start;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -145,9 +136,6 @@ img {
   display: flex;
   flex-direction: column;
   align-items: center;
-  border: none;
-  border-radius: 0;
-  padding: 0;
 }
 
 @keyframes route-enter {
@@ -172,10 +160,6 @@ img {
   align-items: center;
   gap: var(--stack-gap);
   animation: route-enter 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.zine-column--wide {
-  max-width: 100%;
 }
 
 @media (min-width: 768px) {
@@ -209,7 +193,6 @@ img {
   }
 
   .window-guests {
-    display: inline;
     justify-self: start;
   }
 
@@ -230,10 +213,8 @@ img {
   }
 
   .zine-column {
-    flex: 1 0 auto;
     max-width: 440px;
     padding: var(--stack-gap) 0 0.35rem;
-    gap: var(--stack-gap);
   }
 
   .zine-column--wide {
@@ -312,22 +293,11 @@ img {
 }
 
 .top-nav .pill {
-  width: 5.4rem;
   min-width: 0;
-}
-
-.top-nav .pill:first-child {
-  grid-column: 1;
-}
-
-.top-nav .pill:last-child {
-  grid-column: 3;
 }
 
 .nav-avatar {
   grid-column: 2;
-  justify-self: center;
-  align-self: center;
   width: var(--nav-avatar-size);
   height: var(--nav-avatar-size);
   margin: -16px 0;
@@ -471,8 +441,6 @@ img {
 
 .interests-card a {
   display: inline-block;
-  color: var(--ink);
-  text-decoration: none;
   border-radius: 4px;
   transition: transform 0.15s ease, opacity 0.15s ease;
 }
@@ -516,9 +484,7 @@ img {
   padding-top: 1.15rem;
   text-align: center;
   font-size: 0.85rem;
-  color: var(--ink);
 }
-
 
 /* =========================================
    Projects Index
@@ -746,10 +712,6 @@ img {
   line-height: 1.55;
 }
 
-.slash-bubble--list {
-  line-height: 1.55;
-}
-
 .slash-visual {
   width: 100%;
   flex: 1 0 auto;
@@ -788,8 +750,45 @@ img {
   width: 100%;
 }
 
+.now-item--vinyl {
+  grid-area: vinyl;
+}
+
+.now-item--cube {
+  grid-area: cube;
+}
+
 .now-item--book {
   grid-area: book;
+}
+
+.now-item--vinyl img {
+  width: 100%;
+  max-width: 110px;
+  height: auto;
+  transform-origin: center;
+  animation: vinyl-spin 18s linear infinite;
+}
+
+.now-item--cube img {
+  width: 100%;
+  max-width: 100px;
+  height: auto;
+}
+
+.now-item--book img {
+  width: 100%;
+  max-width: 96px;
+  height: auto;
+}
+
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .now-chess {
@@ -815,9 +814,34 @@ img {
 }
 
 @media (min-width: 768px) {
-  .slash-bubble--list {
-    padding: 0.72rem 1.15rem;
-    line-height: 1.42;
+  .slash-visual--brain img {
+    width: 300px;
+    max-height: 44vh;
+    object-fit: contain;
+  }
+
+  .slash-visual--stack img {
+    width: 265px;
+    max-height: 45vh;
+    object-fit: contain;
+  }
+
+  .now-grid {
+    max-width: 580px;
+    gap: 1.75rem;
+    padding-top: 0.15rem;
+  }
+
+  .now-item--vinyl img {
+    max-width: 150px;
+  }
+
+  .now-item--cube img {
+    max-width: 136px;
+  }
+
+  .now-item--book img {
+    max-width: 118px;
   }
 
   .now-chess {
@@ -829,7 +853,6 @@ img {
 
   .chess-embed {
     width: 182%;
-    max-width: none;
     flex-shrink: 0;
     transform: scale(0.55);
     transform-origin: top center;
@@ -894,7 +917,6 @@ img {
   justify-content: space-between;
   width: 100%;
   height: 100%;
-  max-width: 100%;
   gap: 0.75rem;
 }
 
@@ -980,82 +1002,6 @@ img {
   opacity: 0.45;
 }
 
-.now-item--cube {
-  grid-area: cube;
-}
-
-.now-item--vinyl {
-  grid-area: vinyl;
-}
-
-.now-item--book img {
-  width: 100%;
-  max-width: 96px;
-  height: auto;
-}
-
-.now-item--cube img {
-  width: 100%;
-  max-width: 100px;
-  height: auto;
-}
-
-@keyframes vinyl-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.now-item--vinyl img {
-  width: 100%;
-  max-width: 110px;
-  height: auto;
-  transform-origin: center;
-  animation: vinyl-spin 18s linear infinite;
-}
-
-@media (min-width: 768px) {
-  .slash-bubble {
-    border-radius: 48px;
-    padding: 0.95rem 1.15rem;
-    font-size: 0.94rem;
-    line-height: 1.55;
-  }
-
-  .slash-visual--brain img {
-    width: 300px;
-    max-height: 44vh;
-    object-fit: contain;
-  }
-
-  .slash-visual--stack img {
-    width: 265px;
-    max-height: 45vh;
-    object-fit: contain;
-  }
-
-  .now-grid {
-    max-width: 580px;
-    gap: 1.75rem;
-    padding-top: 0.15rem;
-  }
-
-  .now-item--vinyl img {
-    max-width: 150px;
-  }
-
-  .now-item--cube img {
-    max-width: 136px;
-  }
-
-  .now-item--book img {
-    max-width: 118px;
-  }
-}
-
 /* =========================================
    Photos Return-to-Top Nudge
    ========================================= */
@@ -1093,10 +1039,40 @@ img {
 
 @media (min-width: 768px) {
   .return-pill {
-    position: fixed;
     top: calc(max(1.25rem, 50dvh - 425px) + 54px);
   }
 }
+
+/* =========================================
+   Desktop Cursor Trail
+   ========================================= */
+
+.cursor-trail-dot {
+  display: none;
+}
+
+@media (min-width: 768px) and (pointer: fine) {
+  .cursor-trail-dot {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--frame-brown);
+    pointer-events: none;
+    z-index: 95;
+    opacity: 0;
+    transform: translate3d(-100px, -100px, 0) translate(-50%, -50%) scale(0.25);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+    will-change: transform, opacity;
+  }
+}
+
+/* =========================================
+   Reduced Motion
+   ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .zine-column {
@@ -1125,32 +1101,5 @@ img {
 
   .cursor-trail-dot {
     display: none !important;
-  }
-}
-
-/* =========================================
-   Desktop Cursor Trail
-   ========================================= */
-
-.cursor-trail-dot {
-  display: none;
-}
-
-@media (min-width: 768px) and (pointer: fine) {
-  .cursor-trail-dot {
-    display: block;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background-color: var(--frame-brown);
-    pointer-events: none;
-    z-index: 95;
-    opacity: 0;
-    transform: translate3d(-100px, -100px, 0) translate(-50%, -50%) scale(0.25);
-    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
-    will-change: transform, opacity;
   }
 }

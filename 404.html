@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>wavema.wiki - 404</title>
+  <meta name="description" content="Page not found on wavema.wiki.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/assets/svg/favicon.svg?v=4">
+  <link rel="shortcut icon" type="image/svg+xml" href="/assets/svg/favicon.svg?v=4">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    body {
+      justify-content: center;
+      background-color: var(--bg-cream);
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      body {
+        background-color: var(--bg-cream);
+      }
+    }
+
+    .not-found {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      text-align: center;
+    }
+
+    .not-found-code {
+      font-size: clamp(3.2rem, 14vw, 5rem);
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: 0.03em;
+    }
+
+    .not-found-msg {
+      font-size: 0.98rem;
+      margin-bottom: 0.35rem;
+    }
+  </style>
+</head>
+<body>
+  <canvas class="bg-waves" id="wave-404" aria-hidden="true"></canvas>
+
+  <main class="not-found">
+    <h1 class="not-found-code">404</h1>
+    <p class="not-found-msg">page not found</p>
+    <a href="/" class="pill">home</a>
+  </main>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById('wave-404');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let width = 0;
+      let height = 0;
+      let rafId = null;
+
+      const resize = () => {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+
+      const draw = (time) => {
+        ctx.clearRect(0, 0, width, height);
+        const baseY = height * 0.5;
+        const amp = 32;
+        const k = (Math.PI * 2) / 280;
+        const step = 6;
+
+        ctx.beginPath();
+        ctx.lineWidth = 4.6;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = 'rgba(103, 89, 80, 0.14)';
+
+        for (let x = -step; x <= width + step; x += step) {
+          const y = baseY + Math.sin(x * k + time * 0.00056) * amp;
+          if (x === -step) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      };
+
+      const tick = (time) => {
+        draw(time);
+        rafId = requestAnimationFrame(tick);
+      };
+
+      const start = () => {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        if (document.hidden) return;
+        resize();
+        if (reducedMotion.matches) {
+          draw(0);
+          return;
+        }
+        rafId = requestAnimationFrame(tick);
+      };
+
+      window.addEventListener('resize', () => {
+        resize();
+        if (reducedMotion.matches) draw(0);
+      }, { passive: true });
+      document.addEventListener('visibilitychange', start);
+      if (typeof reducedMotion.addEventListener === 'function') {
+        reducedMotion.addEventListener('change', start);
+      }
+
+      start();
+    })();
+  </script>
+</body>
+</html>
