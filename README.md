@@ -1,23 +1,23 @@
-# Personal Website
+# wavema.wiki
 
 ## Overview
 
-This is my personal website project. I created this to learn webdev as a student, and to be my main referral beacon on the internet.
-It contains an overview of myself, who I am and what I do, my curriculum, and it functions as a portfolio showcasing all of the projects 
-I'm working on and that I've completed in the various areas of life that interest me.
+`wavema.wiki` is my personal website and digital zine. Built completely from scratch without frameworks or build tools, it serves as my main corner on the internet—bringing together an overview of who I am, what I'm currently into, my principles around AI and tech stacks, and a portfolio of my projects and photography.
 
 ## Stack
 
-- **HTML5** - for semantic web structure
-- **CSS3** - for custom layouts and responsiveness
-- **JavaScript** - for interactiveness
-- **Git & GitHub** - for version control and deployment
+- **HTML5** - semantic structure across `/`, `/projects`, `/photos`, `/now`, `/ai`, and `/stack`
+- **CSS3** - custom responsive layouts, mobile-first styling, desktop window chrome, and micro-animations
+- **Vanilla JavaScript** - zero-dependency photo bento grid, lightbox modal, scroll-up return nudge, and desktop cursor trail
+- **Git & GitHub** - version control
+- **Proxmox, Ubuntu LXC, Caddy & Cloudflare Tunnel** - self-hosted static deployment
 
 ## Features
 
-- **Editorial Mobile-First Design** - warm cream, sage green, yellow, and terracotta palette with rounded UI elements, `Lora` typography, and a responsive layout up to a `700px` main container width
-- **Home & Navigation** - persistent top navigation bar with active state indicators and overlapping avatar, intro bio card, social links strip, experience card, and curriculum link
-- **Projects Index & Write-Up Template** - card-based projects list with thumbnails alongside a dedicated write-up page structure for individual project case studies
-- **Dynamic 3-Column Photo Grid** - `script.js`-driven staggered layout from a filename array with lazy loading and preserved aspect ratios
-- **Tap-to-Enlarge Lightbox** - native `<dialog>` photo viewer with backdrop blur and click/Escape dismissal
-- **Smooth Transitions & Accessibility** - subtle page/lightbox entrance animations, active/focus states, and `prefers-reduced-motion` support
+- **Zine & Terminal Window Aesthetic** - warm cream (`#F5EED1` / `#F8EEC0`), sage green, yellow, and purple palette with uniform pill/card contours, `Bitter` (600) typography, a mobile-first layout, and an `ema@cachyOS` window frame on desktop (`>= 768px`)
+- **Home & Navigation** - scrollable pill navigation bar with an overflowing center chess pawn badge, bio card, social links strip, linked interests bar, and quick routes to `/now`, `/ai`, and `/stack`
+- **Projects Index & Write-Up Template** - card-based project showcase with justified editorial summaries and a dedicated write-up template for individual case studies
+- **Staggered Photo Grid & Scroll Return Nudge** - responsive 2-column (mobile) and 3-column (desktop) masonry-style photo portfolio with subtle hover zoom, lazy loading, and a delayed `return` pill when scrolling back up
+- **Interactive `/now` Snapshot** - dedicated status page featuring a continuously spinning vinyl record alongside a book, Rubik's cube, and chess position
+- **Tap-to-Enlarge Lightbox** - clean modal viewer for inspecting photos and `/now` illustrations at full scale with click-outside and `Escape` dismissal
+- **Tactile Micro-Animations & Accessibility** - swift page transitions, hover and mobile `:active` press states, subtle `#675950` desktop cursor trail, and full `prefers-reduced-motion` support
