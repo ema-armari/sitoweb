@@ -63,3 +63,10 @@ corner radii around the images then enlarged to display them fully. changed the 
 setting in style.css to better fit desktop interfaces. rebuilt the html structure of project-template.html and styled it.
 duplicated project-template.html and rebuilt Building my personal website.html in its image. finished writing this log.
 - **Challenges:** learning css and JavaScript.
+
+## 2027, January 1st
+
+- **Goal:** complete overhaul 
+- **Progress:** new UI/UX, more features and customization, more animations, more interactivity, full proper desktop design,
+research of concepts and inspiration, brainstorming
+- **Challenges**: "return" button functionality blinking (JavaScript)
