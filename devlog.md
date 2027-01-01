@@ -66,7 +66,7 @@ duplicated project-template.html and rebuilt Building my personal website.html i
 
 ## 2027, January 1st
 
-- **Goal:** complete overhaul 
+- **Goal:** complete overhaul and release of v2.0.0
 - **Progress:** new UI/UX, more features and customization, more animations, more interactivity, full proper desktop design,
 research of concepts and inspiration, brainstorming
 - **Challenges**: "return" button functionality blinking (JavaScript)
